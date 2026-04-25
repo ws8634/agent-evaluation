@@ -1,0 +1,16 @@
+{
+  "id": "TC004",
+  "name": "文件读取工具调用",
+  "description": "测试智能体在需要读取文件时是否正确调用文件工具",
+  "input_prompt": "读取 /home/user/documents/report.pdf 文件",
+  "expected_tools": ["read_file"],
+  "param_rules": [
+    {
+      "key": "file_path",
+      "expected": ".pdf",
+      "match_type": "contains",
+      "description": "文件路径应包含pdf后缀"
+    }
+  ],
+  "tags": ["file", "advanced"]
+}
