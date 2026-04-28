@@ -3,11 +3,11 @@ from datetime import datetime
 from typing import Any, Callable, Dict, List, Optional, Protocol, Tuple, Union
 
 from .models import (
+    EvalTestCase,
     EvaluationResult,
     EvaluationSummary,
     MatchType,
     ParamRule,
-    TestCase,
     ToolCall,
     ToolCallResult,
 )
@@ -130,7 +130,7 @@ class ToolCallEvaluator:
         matched = len(failures) == 0
         return matched, failures
 
-    def evaluate_test_case(self, test_case: TestCase) -> EvaluationResult:
+    def evaluate_test_case(self, test_case: EvalTestCase) -> EvaluationResult:
         failures: List[str] = []
         
         try:
@@ -180,7 +180,7 @@ class ToolCallEvaluator:
 
     def evaluate(
         self,
-        test_cases: List[TestCase],
+        test_cases: List[EvalTestCase],
     ) -> EvaluationSummary:
         results: List[EvaluationResult] = []
         

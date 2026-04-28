@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 
 from agent_tool_eval import (
+    EvalTestCase,
     EvaluationSummary,
     ReportGenerator,
-    TestCase,
     ToolCall,
     ToolCallEvaluator,
     ToolCallResult,
@@ -36,13 +36,13 @@ class TestEndToEnd:
             return ToolCallResult(tool_calls=tool_calls)
         
         test_cases = [
-            TestCase(
+            EvalTestCase(
                 id="TC001",
                 name="天气查询测试",
                 input_prompt="明天北京的天气怎么样？",
                 expected_tools=["get_weather"],
             ),
-            TestCase(
+            EvalTestCase(
                 id="TC002",
                 name="网页搜索测试",
                 input_prompt="搜索一下最新的人工智能新闻",
@@ -74,7 +74,7 @@ class TestEndToEnd:
         )
         
         test_cases = [
-            TestCase(
+            EvalTestCase(
                 id="TC001",
                 name="通过的用例",
                 input_prompt="test",
@@ -142,13 +142,13 @@ class TestEndToEnd:
                 )
         
         test_cases = [
-            TestCase(
+            EvalTestCase(
                 id="TC001",
                 name="通过的用例",
                 input_prompt="test1",
                 expected_tools=["get_weather"],
             ),
-            TestCase(
+            EvalTestCase(
                 id="TC002",
                 name="失败的用例",
                 input_prompt="test2",

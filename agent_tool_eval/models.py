@@ -40,7 +40,7 @@ class ParamRule(BaseModel):
     model_config = {"extra": "ignore"}
 
 
-class TestCase(BaseModel):
+class EvalTestCase(BaseModel):
     id: str = Field(description="测试用例唯一标识")
     name: str = Field(description="测试用例名称")
     description: Optional[str] = Field(default=None, description="测试用例描述")

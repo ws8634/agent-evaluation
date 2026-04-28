@@ -2,9 +2,9 @@ import pytest
 
 from agent_tool_eval.evaluator import ToolCallEvaluator
 from agent_tool_eval.models import (
+    EvalTestCase,
     MatchType,
     ParamRule,
-    TestCase,
     ToolCall,
     ToolCallResult,
 )
@@ -18,7 +18,7 @@ class TestToolNameMatching:
             )
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="天气",
@@ -34,7 +34,7 @@ class TestToolNameMatching:
             return ToolCallResult(tool_calls=[])
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="天气",
@@ -56,7 +56,7 @@ class TestToolNameMatching:
             )
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="天气",
@@ -78,7 +78,7 @@ class TestParamMatching:
             )
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="天气",
@@ -101,7 +101,7 @@ class TestParamMatching:
             )
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="搜索",
@@ -124,7 +124,7 @@ class TestParamMatching:
             )
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="计算",
@@ -147,7 +147,7 @@ class TestParamMatching:
             )
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="天气",
@@ -170,7 +170,7 @@ class TestParamMatching:
             )
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="天气",
@@ -201,7 +201,7 @@ class TestCustomMatcher:
             agent_callable=agent,
             custom_matchers={"is_positive": is_positive},
         )
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="计算",
@@ -231,13 +231,13 @@ class TestEvaluateMultiple:
         
         evaluator = ToolCallEvaluator(agent)
         test_cases = [
-            TestCase(
+            EvalTestCase(
                 id="TC001",
                 name="天气查询",
                 input_prompt="北京天气",
                 expected_tools=["get_weather"],
             ),
-            TestCase(
+            EvalTestCase(
                 id="TC002",
                 name="网页搜索",
                 input_prompt="搜索新闻",
@@ -267,13 +267,13 @@ class TestEvaluateMultiple:
         
         evaluator = ToolCallEvaluator(agent)
         test_cases = [
-            TestCase(
+            EvalTestCase(
                 id="TC001",
                 name="通过的用例",
                 input_prompt="北京天气",
                 expected_tools=["get_weather"],
             ),
-            TestCase(
+            EvalTestCase(
                 id="TC002",
                 name="失败的用例",
                 input_prompt="搜索新闻",
@@ -297,7 +297,7 @@ class TestAgentErrorHandling:
             raise ValueError("Agent error")
         
         evaluator = ToolCallEvaluator(agent)
-        test_case = TestCase(
+        test_case = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="test",

@@ -1,10 +1,10 @@
 from .evaluator import AgentCallable, ToolCallEvaluator
 from .models import (
+    EvalTestCase,
     EvaluationResult,
     EvaluationSummary,
     MatchType,
     ParamRule,
-    TestCase,
     ToolCall,
     ToolCallResult,
 )
@@ -24,7 +24,7 @@ __all__ = [
     "AgentCallable",
     "ToolCall",
     "ToolCallResult",
-    "TestCase",
+    "EvalTestCase",
     "ParamRule",
     "EvaluationResult",
     "EvaluationSummary",

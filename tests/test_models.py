@@ -1,9 +1,9 @@
 import pytest
 
 from agent_tool_eval.models import (
+    EvalTestCase,
     MatchType,
     ParamRule,
-    TestCase,
     ToolCall,
     ToolCallResult,
 )
@@ -51,9 +51,9 @@ class TestParamRule:
         assert rule.match_type == MatchType.EXACT
 
 
-class TestTestCase:
-    def test_test_case_creation(self):
-        tc = TestCase(
+class TestEvalTestCaseModel:
+    def test_eval_test_case_creation(self):
+        tc = EvalTestCase(
             id="TC001",
             name="天气查询",
             description="测试天气查询工具调用",
@@ -67,17 +67,17 @@ class TestTestCase:
         assert tc.input_prompt == "北京天气怎么样？"
         assert tc.expected_tools == ["get_weather"]
 
-    def test_test_case_empty_expected_tools_raises_error(self):
+    def test_eval_test_case_empty_expected_tools_raises_error(self):
         with pytest.raises(ValueError, match="expected_tools"):
-            TestCase(
+            EvalTestCase(
                 id="TC001",
                 name="测试",
                 input_prompt="test",
                 expected_tools=[],
             )
 
-    def test_test_case_defaults(self):
-        tc = TestCase(
+    def test_eval_test_case_defaults(self):
+        tc = EvalTestCase(
             id="TC001",
             name="测试",
             input_prompt="test",

@@ -4,7 +4,7 @@ from typing import Any, Dict, List, Optional, Union
 
 import yaml
 
-from .models import TestCase
+from .models import EvalTestCase
 
 
 def _load_yaml(file_path: Path) -> List[Dict[str, Any]]:
@@ -31,7 +31,7 @@ def _load_json(file_path: Path) -> List[Dict[str, Any]]:
         return []
 
 
-def load_test_case(file_path: Union[str, Path]) -> Optional[TestCase]:
+def load_test_case(file_path: Union[str, Path]) -> Optional[EvalTestCase]:
     file_path = Path(file_path)
     
     if not file_path.exists():
@@ -48,7 +48,7 @@ def load_test_case(file_path: Union[str, Path]) -> Optional[TestCase]:
             return None
         
         if data_list:
-            return TestCase(**data_list[0])
+            return EvalTestCase(**data_list[0])
         return None
     except Exception:
         return None
@@ -57,10 +57,10 @@ def load_test_case(file_path: Union[str, Path]) -> Optional[TestCase]:
 def load_test_cases(
     directory_or_file: Union[str, Path],
     recursive: bool = True,
-) -> List[TestCase]:
+) -> List[EvalTestCase]:
     path = Path(directory_or_file)
     
-    test_cases: List[TestCase] = []
+    test_cases: List[EvalTestCase] = []
     
     if path.is_file():
         test_case = load_test_case(path)
@@ -85,7 +85,7 @@ def load_test_cases(
                 test_cases.append(test_case)
     
     seen_ids = set()
-    unique_test_cases: List[TestCase] = []
+    unique_test_cases: List[EvalTestCase] = []
     for tc in test_cases:
         if tc.id not in seen_ids:
             seen_ids.add(tc.id)
