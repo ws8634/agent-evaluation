@@ -1,0 +1,14 @@
+id: "TC002"
+name: "网页搜索工具调用"
+description: "测试智能体在需要搜索信息时是否正确调用搜索工具"
+input_prompt: "搜索一下最新的人工智能新闻"
+expected_tools:
+  - "web_search"
+param_rules:
+  - key: "query"
+    expected: "人工智能"
+    match_type: "contains"
+    description: "搜索关键词应包含人工智能"
+tags:
+  - "search"
+  - "basic"

@@ -1,0 +1,20 @@
+id: "TC003"
+name: "计算器工具调用"
+description: "测试智能体在需要计算时是否正确调用计算器工具"
+input_prompt: "计算 256 乘以 42 等于多少"
+expected_tools:
+  - "calculator"
+param_rules:
+  - key: "a"
+    expected: 256
+    match_type: "exact"
+  - key: "b"
+    expected: 42
+    match_type: "exact"
+  - key: "operation"
+    expected: "^(multiply|\\*|乘)$"
+    match_type: "regex"
+    description: "操作类型应为乘法相关"
+tags:
+  - "calculator"
+  - "regex"
